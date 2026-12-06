@@ -22,7 +22,9 @@ def decrypt(filename, secret_context):
     """Lê o ficheiro com os resultados encriptados, desencripta e imprime os resultados."""
     with open(filename, "rb") as f:
         enc_result = ts.ckks_vector_from(secret_context, f.read())
-    return enc_result.decrypt()
+    result = enc_result.decrypt()
+    print(result)
+    return result
 
 if __name__ == "__main__":
     df = pd.read_csv("Refreshed_dataset.csv")

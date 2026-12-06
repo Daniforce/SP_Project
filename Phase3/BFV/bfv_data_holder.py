@@ -25,7 +25,9 @@ def decrypt(filename, secret_context):
     """Lê o ficheiro com os resultados encriptados, desencripta e devolve os valores."""
     with open(filename, "rb") as f:
         enc_result = ts.bfv_vector_from(secret_context, f.read())
-    return enc_result.decrypt()
+    result = enc_result.decrypt()
+    print(result)
+    return result
 
 if __name__ == "__main__":
     df = pd.read_csv(DATASET_PATH)
